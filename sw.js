@@ -1,13 +1,14 @@
 /* Mass ITN App - service worker (offline cache) */
-const CACHE = 'massitn-v1';
+const CACHE = 'massitn-v2';
 const CORE = [
   './',
   './index.html',
+  './offline.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
 ];
-/* Extra files to cache if they are present (do not fail install if missing) */
+/* Extra files to cache if present (do not fail install if missing) */
 const EXTRA = ['./HHR_Training_Video.mp4'];
 
 self.addEventListener('install', e => {
@@ -27,8 +28,9 @@ self.addEventListener('activate', e => {
   })());
 });
 
-/* Cache-first for same-origin GET, so everything works offline.
-   Cross-origin requests (external linked apps) go straight to the network. */
+/* Cache-first for same-origin GET so everything works offline.
+   For page navigations that are not cached, fall back to index.html,
+   then to offline.html. Cross-origin requests go straight to the network. */
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -41,7 +43,12 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => req.mode === 'navigate' ? caches.match('./index.html') : undefined))
+    }).catch(() => {
+      if (req.mode === 'navigate') {
+        return caches.match('./index.html').then(i => i || caches.match('./offline.html'));
+      }
+      return undefined;
+    }))
   );
 });
 
