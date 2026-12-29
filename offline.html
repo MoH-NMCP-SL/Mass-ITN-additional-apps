@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2c6693">
+<title>Offline · Mass ITN App</title>
+<style>
+:root{--dhis:#2c6693;--frame:#009E73;--gold:#ffdf35}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#eef2f6;color:#0b2540}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.card{background:#fff;border:1px solid #d5e0eb;border-top:6px solid var(--frame);border-radius:14px;max-width:420px;width:100%;padding:28px 22px;box-shadow:0 2px 8px rgba(11,37,64,.06)}
+.ic{width:66px;height:66px;border-radius:50%;background:#eef4fa;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.ic svg{width:34px;height:34px;stroke:var(--dhis);fill:none;stroke-width:2}
+h1{font-size:20px;margin:0 0 8px;color:var(--dhis)}
+p{font-size:14.5px;color:#3a5675;margin:6px 0}
+button{margin-top:18px;background:var(--dhis);color:#fff;border:0;border-radius:10px;font-weight:800;font-size:15px;padding:12px 22px;cursor:pointer;font-family:inherit}
+button:hover{background:#0d47a1}
+</style></head>
+<body>
+<div class="wrap"><div class="card">
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
+  <h1>You are offline</h1>
+  <p>The Mass ITN App needs to be opened online once so it can save itself to this device.</p>
+  <p>After that first load it works with no internet.</p>
+  <button onclick="location.reload()">Try again</button>
+</div></div>
+</body></html>
